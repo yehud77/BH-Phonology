@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Fonología y fonética del hebreo bíblico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#000000; --muted:#333333;
+  --line:#c8c8c8; --accent:#8b3a3a; --accent-ink:#ffffff; --warn:#8b1e1e; --chip:#f2f2f2;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:24px 48px;
+}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:30px;font-weight:600;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance;color:#8b3a3a;text-align:left}
+.sub{color:var(--muted);margin:0 auto 44px;font-size:15px;text-align:left;max-width:56ch;line-height:1.7;text-wrap:pretty}
+.intro{max-width:72ch;margin:0 0 20px;text-align:left;line-height:1.65;color:#000;text-wrap:pretty}
+.docsec{margin:0 0 44px;padding-top:0}
+.docsec h2{font-size:30px;font-weight:600;color:#8b3a3a;margin:0 0 14px;letter-spacing:-.01em;line-height:1.25;text-align:left}
+.docsec p{max-width:56ch;margin:0 auto 12px;font-size:15px;line-height:1.7;color:#000;text-align:left;text-wrap:pretty}
+.doclist{max-width:56ch;margin:0 auto 12px;padding-left:24px;font-size:15px;line-height:1.7;color:#000;text-align:left}
+.doclist li{margin-bottom:6px;text-align:left}
+.section-h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#8b3a3a;font-weight:600;margin:0 0 10px;text-align:left}
+.notation{margin:0 0 24px;padding:14px 16px;border:1px solid #8b3a3a;border-radius:6px;background:var(--surface)}
+.notation .section-h{text-align:center}
+.ph{white-space:nowrap}
+.hn{color:#8b3a3a;font-weight:600}
+.exaud{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.exbtn{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:transparent;border-radius:6px;cursor:pointer;color:inherit}
+.note-inline{display:block;margin-top:4px;font-size:11px;line-height:1.35;font-weight:400;color:#000;font-family:'IBM Plex Sans',system-ui,sans-serif;white-space:normal}
+.subhead{font-size:26px;font-weight:600;color:#8b3a3a;margin:0 0 10px;letter-spacing:-.01em;line-height:1.25;text-align:left}
+.subhead + .intro{margin-top:14px}
+.vowels{margin-top:36px}
+.notation-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;text-align:center}
+.notation-item{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:140px;text-align:center}
+.notation-item .sym{font-size:20px}
+.notation-item .desc{font-size:12px;color:#000}
+.search{
+  width:100%; padding:10px 12px; font:inherit; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line);
+}
+.search:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tablewrap{margin-top:16px;overflow-x:auto;background:var(--surface);border:1px solid #8b3a3a;border-radius:6px}
+table{border-collapse:collapse;width:auto;min-width:0}
+th,td{padding:10px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid rgba(194,102,95,.45);border-right:1px solid rgba(194,102,95,.45);font-size:12px}
+th{text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#ffffff;font-weight:600;background:#8b3a3a;border-bottom:1px solid #8b3a3a}
+tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{border-right:0}
+td:nth-child(2){font-style:italic}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#faf6e8}
+tbody tr[aria-selected="true"] td{background:#faf6e8}
+.he{font-family:"IBM Plex Sans",system-ui,sans-serif;direction:rtl;unicode-bidi:isolate}
+.he.lg{font-size:14px;line-height:1.3}
+.ltr{direction:ltr}
+.ipa{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.block{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 4px}
+.blockmain{flex:1 1 200px;min-width:0}
+.blockmain .label{margin:0 0 2px}
+.chip{
+  font:inherit; font-size:12px; padding:0 14px 0 0; cursor:default;
+  background:transparent; color:var(--ink); border:0;
+}
+.chip .ctx{color:#000;font-size:12px;margin-left:4px}
+.chip .ipa{font-weight:700}
+.panel{
+  margin-top:20px; background:#ffffff; border:1px solid #8b3a3a; border-radius:6px;
+  padding:20px; display:flex; flex-wrap:wrap; gap:24px;
+}
+.big{flex:0 0 auto;min-width:0;text-align:left;font-size:64px;line-height:1.1}
+.panel > div:first-child{flex:0 0 auto;display:flex;align-items:flex-start}
+.bigrow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.info{flex:1 1 300px;min-width:0}
+.info h2{font-size:20px;margin:0 0 2px;font-style:italic;font-weight:500}
+.phon{font-size:12px;color:#000;margin:2px 0 10px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#000;margin:16px 0 6px}
+.note{margin:10px 0 0;color:#000;font-size:12px;max-width:200px;line-height:1.4}
+.afichoice{display:flex;gap:8px;margin:6px 0 0}
+.choice{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:#000;background:transparent;border:1px solid #8b3a3a;border-radius:4px;padding:4px 12px;cursor:pointer}
+.choice:hover{background:#faf6e8}
+.ex{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  padding:0 0 6px;margin-top:0;
+}
+.ex .he{font-size:15px;line-height:1.3}
+.ex .tr{font-weight:500}
+.ex .meta{color:#000000;font-size:13px}
+.ex .tr{color:#000000}
+.btn{
+  font:inherit; font-weight:500; padding:8px 12px; cursor:pointer;
+  background:var(--accent); color:var(--accent-ink); border:1px solid var(--accent);
+}
+.btn.ghost{background:transparent;color:#8b3a3a;border-color:#8b3a3a}
+.icon{
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:36px; height:36px; padding:0; cursor:pointer;
+  background:transparent; color:#8b3a3a; border:1px solid #8b3a3a;
+}
+.icon:hover{background:#faf6e8}.status{margin:12px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.status.warn{color:var(--warn)}
+.source{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.6}
+@media (max-width:520px){ .big{font-size:48px} }
+@media (min-width:720px){
+  table{width:100%}
+  th,td{font-size:14px;padding:12px 16px}
+  th{font-size:13px}
+  .panel{padding:28px;gap:32px;flex-wrap:nowrap;align-items:flex-start}
+  .big{font-size:88px}
+  .info{flex:1 1 0}
+  .info h2{font-size:24px}
+  .phon{font-size:14px}
+  .chip{font-size:14px}
+  .chip .ctx{font-size:14px}
+  .label{font-size:12px}
+  .note{max-width:none;font-size:13px}
+  .ex .he{font-size:18px}
+  .ex .tr{font-size:15px}
+  .ex .meta{font-size:14px}
+  .source{font-size:13px}
+}
+@media (min-width:1100px){
+  .wrap{max-width:1040px}
+}
+@media (min-width:720px){
+  .sub,.docsec p{padding-left:72px}
+  .doclist{padding-left:96px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fonología y fonética del hebreo bíblico</h1>
+  <p class="sub">Bienvenidos a este estudio de la fonología y la fonética del hebreo bíblico. La página ofrece un inventario consonántico descriptivo, con sus realizaciones, sus fonemas y ejemplos bíblicos con audio, concebido para la consulta filológica y lingüística. Cada entrada se describe dentro del marco de la tradición masorética tiberiense, que sirve de referencia para todo el conjunto.</p>
+  <section class="docsec" aria-labelledby="s1">
+    <h2 id="s1">Sobre el idioma</h2>
+    <p>Esta sección trata uno de los puntos centrales del hebreo bíblico: su fonética y el modo en que sonaban sus fonemas, con ejemplos reales.</p>
+    <p>La expresión «hebreo bíblico» puede referirse a varias tradiciones y etapas de la lengua: el hebreo antiguo (HA; s. XII–X a. e. c.), el hebreo bíblico clásico con reconstrucción consonántica (HBC; s. IX–VI a. e. c.), el HS (s. VIII–VI a. e. c.), el hebreo de Qumrán (Q.; s. III a. e. c.–I e. c.) y la tradición masorética (TM; s. VIII–X d. C.). El HA y el HBC abarcan una etapa cronológica de la lengua; el HS y el Q. son tradiciones paralelas dentro de esa etapa; la TM es una tradición de transmisión y vocalización posterior.</p>
+    <p>Esta página trabaja con la TM, que abarca consonantes y vocales, junto con la reconstrucción consonántica del hebreo bíblico clásico. Dentro de la TM existieron escuelas y sub-tradiciones, como las de Ben Asher y Ben Naftalí, que presentaban diferencias menores entre sí sin alterar la regla general del sistema. La distinción es relevante para un estudio lingüístico riguroso.</p>
+    <p>Se presentan dos pronunciaciones que conviene diferenciar. La pronunciación académica tradicional varía ligeramente en los timbres vocálicos y no mantiene la distinción fina de algunos fonemas; cada vez que aparezca, se indicará en el ejemplo correspondiente. La pronunciación tiberiense científica, es decir, la TM, es la base de esta sección.</p>
+    <p>En esta sección se presentan las letras hebreas, sus realizaciones fonéticas, sus fonemas y su pronunciación, con ejemplos en AFI ejecutados por Peter Isotalo y por el autor. Cada ejemplo bíblico incluye su versículo de referencia, su realización fonética silabificada y su transliteración entre barras. No se tratan aquí los fundamentos históricos, lingüísticos o gramaticales de las distintas pronunciaciones de cada consonante o vocal.</p>
+    <p>¿Cómo sonaba el hebreo bíblico? No hay una única respuesta. El hebreo bíblico no es solo una tradición ni una etapa cronológica en el plano fonológico, sino una superposición de siglos de lengua y de tradiciones. Esta sección se centra en la TM porque es la tradición mejor documentada y la que ofrece el sistema fonético más completo y amplio, gracias a los tratados y registros lingüísticos que han permitido estudiarla en detalle.</p>
+  </section>
+
+  <section class="docsec" aria-labelledby="s2">
+    <h2 id="s2">Qué muestra cada consonante</h2>
+    <ul class="doclist">
+      <li><strong>Letra:</strong> el signo hebreo.</li>
+      <li><strong>Nombre:</strong> el nombre tradicional de la letra, con su transcripción al español.</li>
+      <li><strong>Realización fonética:</strong> los sonidos concretos entre corchetes, como [b] o [v].</li>
+      <li><strong>Fonema:</strong> el fonema entre barras, como /b/ o /v/, que es la unidad funcional de la lengua.</li>
+    </ul>
+  </section>
+
+  <section class="docsec" aria-labelledby="s3">
+    <h2 id="s3">Conceptos básicos</h2>
+    <ul class="doclist">
+      <li><strong>Dagesh:</strong> punto dentro de la letra. En las letras begadkefat (ב ג ד כ פ ת) puede indicar una oclusiva o, sin dagesh, una espirante por rafe. También marca gemación cuando la consonante se pronuncia doble.</li>
+      <li><strong>Rafe:</strong> indica que la letra begadkefat no lleva dagesh y se realiza como espirante en determinados contextos.</li>
+      <li><strong>Énfasis:</strong> algunas consonantes, como ט y צ, y la variante faringealizada de ר, se articulan con faringealización, lo que modifica su timbre.</li>
+    </ul>
+  </section>
+
+  <section class="docsec" aria-labelledby="s4">
+    <h2 id="s4">Cómo usar la página</h2>
+    <ol class="doclist">
+      <li>Busca una consonante por letra, nombre, fonema o realización. El buscador admite texto como «ḥet», «[χ]» o «ṣ».</li>
+      <li>Haz clic en una fila para ver su descripción completa, con sus realizaciones y su tipo articulatorio.</li>
+      <li>Pulsa el botón de audio junto a las realizaciones para escuchar el sonido del fonema. Cuando una letra tiene varias realizaciones con audio, el botón te permite elegir cuál escuchar.</li>
+      <li>Pulsa el botón de audio del ejemplo bíblico para escuchar la palabra en contexto.</li>
+    </ol>
+  </section>
+  <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar consonante</label>
+  <section class="notation" aria-labelledby="nt">
+    <h2 id="nt" class="section-h">Notación</h2>
+    <div class="notation-row">
+      <div class="notation-item"><span class="sym he">ב</span><span class="desc">Grafema</span></div>
+      <div class="notation-item"><span class="sym ipa">/b/</span><span class="desc">Fonema, entre barras //</span></div>
+      <div class="notation-item"><span class="sym ipa">[b]</span><span class="desc">Realización fonética, entre corchetes []</span></div>
+    </div>
+  </section>
+  <input id="q" class="search" type="search" placeholder="Buscar por letra, nombre, fonema o realización (p. ej. ḥet, [χ], ṣ)" autocomplete="off">
+
+  <div class="tablewrap">
+    <table aria-label="Resumen de la fonética y fonología de las consonantes">
+      <thead>
+        <tr><th style="width:56px">Letra</th><th style="width:130px">Nombre</th><th style="width:120px">Realización<br>fonética</th><th style="width:90px">Fonema</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div id="slotC"></div>
+  <section id="panel" class="panel" hidden aria-live="polite">
+    <div>
+      <div class="bigrow"><div id="big" class="he big ltr"></div></div>
+    </div>
+    <div class="info">
+      <h2 id="name"></h2>
+      <div id="phon" class="phon ipa"></div>
+      <div class="block">
+        <div class="blockmain">
+          <div id="vlabel" class="label">Realizaciones</div>
+          <div id="variants" class="chips"></div>
+        </div>
+        <button id="btnAfi" class="icon" type="button" aria-label="Escuchar fonema" title="Escuchar fonema"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div id="afiChoice" class="afichoice" hidden></div>
+      <p id="vnote" class="note"></p>
+      <div class="block">
+        <div class="blockmain"><div class="label">Ejemplos bíblicos</div><div id="examples"></div></div>
+        <button id="btnEx" class="icon" type="button" aria-label="Escuchar ejemplo bíblico" title="Escuchar ejemplo bíblico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="vowels" aria-labelledby="vh">
+    <h2 id="vh" class="subhead">Signos vocálicos completos</h2>
+    <p class="intro">Cada vocal se presenta sobre una alef, que sirve de sostén consonántico.</p>
+    <div class="tablewrap">
+      <table aria-label="Resumen de la fonética y fonología de las vocales">
+        <thead>
+          <tr><th style="width:56px">Símbolo</th><th style="width:130px">Vocal</th><th style="width:120px">Realización<br>fonética</th><th style="width:90px">Fonema</th></tr>
+        </thead>
+        <tbody>
+        <tr data-list="slotV" data-idx="0"><td class="he lg ltr">אַ</td><td>pataḥ</td><td class="ipa"><strong>[a]</strong>, <strong>[ɑ]</strong>, <strong>[aː]</strong>, <strong>[ɑː]</strong></td><td class="ipa"><span class="ph">/a/</span></td></tr>
+        <tr data-list="slotV" data-idx="1"><td class="he lg ltr">אָ</td><td>qameṣ</td><td class="ipa"><strong>[ɔ]</strong>, <strong>[ɔː]</strong></td><td class="ipa"><span class="ph">/o/</span>, <span class="ph">/ɔ̄/</span></td></tr>
+        <tr data-list="slotV" data-idx="2"><td class="he lg ltr">אֶ</td><td>segol</td><td class="ipa"><strong>[ɛ]</strong>, <strong>[ɛː]</strong></td><td class="ipa"><span class="ph">/ɛ/</span>, <span class="ph">/e/</span></td></tr>
+        <tr data-list="slotV" data-idx="3"><td class="he lg ltr">אֵ</td><td>ṣere</td><td class="ipa"><strong>[eː]</strong></td><td class="ipa"><span class="ph">/e/</span>, <span class="ph">/ē/</span></td></tr>
+        <tr data-list="slotV" data-idx="4"><td class="he lg ltr">אִ</td><td>ḥireq</td><td class="ipa"><strong>[i]</strong>, <strong>[iː]</strong></td><td class="ipa"><span class="ph">/i/</span>, <span class="ph">/ī/</span></td></tr>
+        <tr data-list="slotV" data-idx="5"><td class="he lg ltr">אֹ</td><td>ḥolem</td><td class="ipa"><strong>[oː]</strong></td><td class="ipa"><span class="ph">/o/</span>, <span class="ph">/ō/</span></td></tr>
+        <tr data-list="slotV" data-idx="6"><td class="he lg ltr">אֻ, אוּ</td><td>qibbuṣ, šureq</td><td class="ipa"><strong>[u]</strong>, <strong>[uː]</strong></td><td class="ipa"><span class="ph">/u/</span>, <span class="ph">/ū/</span></td></tr>
+      </tbody>
+      </table>
+    </div>
+    <div id="slotV"></div>
+  </section>
+
+  <section class="vowels" aria-labelledby="sh">
+    <h2 id="sh" class="subhead">Šewa y signos ḥaṭef</h2>
+    <p class="intro">El šewa vocal es una vocal breve y reducida, sin acento. Se realiza por defecto como [a]; sus realizaciones condicionales se omiten en esta tabla. El šewa muda carece de realización vocálica y se marca con [∅]. Los signos ḥaṭef son vocales breves que combinan un šewa con una vocal.</p>
+    <div class="tablewrap">
+      <table aria-label="Resumen de la fonética y fonología del šewa y de los signos ḥaṭef">
+        <thead>
+          <tr><th style="width:56px">Símbolo</th><th style="width:130px">Vocal</th><th style="width:120px">Realización<br>fonética</th><th style="width:90px">Fonema</th></tr>
+        </thead>
+        <tbody>
+        <tr data-list="slotS" data-idx="0"><td class="he lg ltr">אְ</td><td>šewa muda</td><td class="ipa"><strong>[∅]</strong></td><td class="ipa"><span class="ph">/∅/</span></td></tr>
+        <tr data-list="slotS" data-idx="1"><td class="he lg ltr">אְ</td><td>šewa vocal</td><td class="ipa"><strong>[a]</strong><span class="note-inline">(las otras realizaciones y timbres vocálicos condicionales de la šewa vocal se omitirán por practicidad)</span></td><td class="ipa"><span class="ph">/ə/</span></td></tr>
+        <tr data-list="slotS" data-idx="2"><td class="he lg ltr">אֲ</td><td>ḥaṭef pataḥ</td><td class="ipa"><strong>[a]</strong></td><td class="ipa"><span class="ph">/ă/</span><span class="note-inline hn">(la breve solo marca duración; no cambia el sistema fonológico)</span></td></tr>
+        <tr data-list="slotS" data-idx="3"><td class="he lg ltr">אֱ</td><td>ḥaṭef segol</td><td class="ipa"><strong>[ɛ]</strong></td><td class="ipa"><span class="ph">/ɛ̆/</span><span class="note-inline hn">(la breve solo marca duración; no cambia el sistema fonológico)</span></td></tr>
+        <tr data-list="slotS" data-idx="4"><td class="he lg ltr">אֳ</td><td>ḥaṭef qameṣ</td><td class="ipa"><strong>[ɔ]</strong></td><td class="ipa"><span class="ph">/ŏ/</span><span class="note-inline hn">(la breve solo marca duración; no cambia el sistema fonológico)</span></td></tr>
+      </tbody>
+      </table>
+    </div>
+    <div id="slotS"></div>
+  </section>
+
+</div>
+
+<script>
+/* s = síntesis aproximada: k burst|noise|tone|none, f frecuencia, v sonoro, dbl geminada, emph enfática
+   La letra con dagesh lleva el punto como ּ. */
+const L = [
+ {h:'א', n:'ʾalef', ph:'ʔ', v:[
+   {c:'Consonante glotal', r:'[ʔ]', s:{k:'burst',f:1200,v:0}, aud:'audio/glottal_stop.mp3'}],
+  ex:[{he:'אֱלֹהִים', tr:'ʔɛ̆lōhīm', aud:'audio/ex_elohim.mp3', ipa:'[ʔelohim]', es:'Dios'}]},
+
+ {h:'בּ', n:'bet (dagesh)', ph:'b', v:[
+   {c:'Oclusiva (dagesh)', r:'[b]', s:{k:'burst',f:1500,v:1}, aud:'audio/bilabial_plosive.mp3'},
+   {c:'Geminada (dagesh forte)', r:'[bb]', s:{k:'burst',f:1500,v:1,dbl:1}}],
+  ex:[{he:'בֹּקֶר', tr:'bōq̟ɛr', aud:'audio/ex_boqer.mp3', ipa:'[boqɛr]', es:'mañana'}]},
+
+ {h:'ב', n:'bet (rafe)', ph:'v', v:[
+   {c:'Espirante (rafe)', r:'[v]', s:{k:'noise',f:2500,v:1}, aud:'audio/labiodental_fricative.mp3'}],
+  ex:[{he:'אַהֲבָה', tr:'ʔahăvɔ̄h', aud:'audio/ex_ahavah.mp3', ipa:'[ʔahaˈvaː]', es:'amor'}]},
+
+ {h:'גּ', n:'gimel (dagesh)', ph:'g', v:[
+   {c:'Oclusiva (dagesh)', r:'[g]', s:{k:'burst',f:2000,v:1}, aud:'audio/velar_plosive.mp3'},
+   {c:'Geminada (dagesh forte)', r:'[gg]', s:{k:'burst',f:2000,v:1,dbl:1}}],
+  ex:[{he:'גָּדוֹל', tr:'gɔ̄ðōl', aud:'audio/ex_gadol.mp3', ipa:'[gaˈdoːl]', es:'grande'}]},
+
+ {h:'ג', n:'gimel (rafe)', ph:'ʁ', v:[
+   {c:'Espirante uvular (rafe)', r:'[ʁ]', s:{k:'noise',f:1000,v:1}, aud:'audio/uvular_fricative.mp3'}],
+  ex:[{he:'עֵגֶל', tr:'ʕēʁɛl', aud:'audio/ex_egel.mp3', es:'becerro'}]},
+
+ {h:'דּ', n:'dalet (dagesh)', ph:'d', v:[
+   {c:'Oclusiva (dagesh)', r:'[d]', s:{k:'burst',f:3000,v:1}, aud:'audio/alveolar_plosive.mp3'},
+   {c:'Geminada (dagesh forte)', r:'[dd]', s:{k:'burst',f:3000,v:1,dbl:1}}],
+  ex:[{he:'דָּבָר', tr:'dɔ̄vor', aud:'audio/ex_davar.mp3', ipa:'[daˈvaːr]', es:'palabra'}]},
+
+ {h:'ד', n:'dalet (rafe)', ph:'ð', v:[
+   {c:'Espirante (rafe)', r:'[ð]', s:{k:'noise',f:4000,v:1}, aud:'audio/dental_fricative.mp3'}],
+  ex:[{he:'אָדָם', tr:'ʔɔ̄ðɔ̄m', aud:'audio/ex_adam.mp3', es:'hombre'}]},
+
+ {h:'ה', n:'he', ph:'h', v:[
+   {c:'Glotal', r:'[h]', s:{k:'noise',f:900,v:0}, aud:'audio/voiceless_glottal_fricative.mp3'}],
+  ex:[{he:'הַר', tr:'har', aud:'audio/ex_har.mp3', ipa:'[har]', es:'monte'}]},
+
+ {h:'ו', n:'vav', ph:'v', v:[
+   {c:'Consonántica', d:'Labiodental', r:'[v]', s:{k:'noise',f:2500,v:1}, aud:'audio/labiodental_fricative.mp3'},
+   {c:'Variante semivocálica', r:'[w]', s:{k:'tone',f:300}, aud:'audio/labiovelar_approximant.mp3'}],
+  ex:[{he:'וַיֹּאמֶר', tr:'vajjōmɛr', auds:[{l:'V',s:'audio/ex_vayyomer_V.mp3'},{l:'W',s:'audio/ex_vayyomer_W.mp3'}], ipa:'[wajjoˈmer]', es:'y dijo'}]},
+
+ {h:'ז', n:'zayin', ph:'z', v:[
+   {c:'Sonora', r:'[z]', s:{k:'noise',f:5000,v:1}, aud:'audio/voiced_alveolar_sibilant.mp3'}],
+  ex:[{he:'זָהָב', tr:'zɔ̄hɔ̄v', aud:'audio/ex_zahav.mp3', ipa:'[zaˈħaːv]', es:'oro'}]},
+
+ {h:'ח', n:'ḥet', ph:'ħ', v:[
+   {c:'Faríngea', r:'[ħ]', s:{k:'noise',f:1300,v:0}, aud:'audio/voiceless_pharyngeal_fricative.mp3'}],
+  ex:[{he:'חַיִּים', tr:'ħajjīm', aud:'audio/ex_hayyim.mp3', ipa:'[ħajˈjim]', es:'vida'}]},
+
+ {h:'ט', n:'ṭet', ph:'tˁ', v:[
+   {c:'Enfática', r:'[tˁ]', s:{k:'burst',f:2500,v:0,emph:1}, aud:'audio/emphatic_t.mp3'}],
+  ex:[{he:'טוֹב', tr:'tˁōv', aud:'audio/ex_tov.mp3', ipa:'[tˁoːv]', es:'bueno'}]},
+
+ {h:'י', n:'yod', ph:'j', v:[
+   {c:'Aproximante', r:'[j]', s:{k:'tone',f:280}, aud:'audio/palatal_approximant.mp3'},
+   {c:'Geminada (oclusiva palatal)', r:'[ɟ]', s:{k:'burst',f:2200,v:1,dbl:1}, aud:'audio/palatal_plosive.mp3'}],
+  ex:[{he:'יוֹם', tr:'jōm', aud:'audio/ex_yom.mp3', ipa:'[joːm]', es:'día'}]},
+
+ {h:'כּ', n:'kaf (dagesh)', ph:'kʰ', v:[
+   {c:'Oclusiva aspirada (dagesh)', r:'[kʰ]', s:{k:'burst',f:2000,v:0}, aud:'audio/kaf_dagesh.mp3'},
+   {c:'Geminada (dagesh forte)', r:'[kkʰ]', s:{k:'burst',f:2000,v:0,dbl:1}}],
+  ex:[{he:'כָּל', tr:'kʰɔ̄l', aud:'audio/ex_kol.mp3', ipa:'[kʰol]', es:'todo'}]},
+
+ {h:'כ', n:'kaf (rafe)', ph:'χ', v:[
+   {c:'Espirante uvular (rafe)', r:'[χ]', s:{k:'noise',f:1300,v:0}, aud:'audio/voiceless_uvular_fricative.mp3'}],
+  ex:[{he:'בְּרָכָה', tr:'bərɔ̄χɔ̄h', ipa:'[bᵊraˈχaː]', es:'bendición', aud:'audio/ex_berakhah.mp3'}]},
+
+ {h:'ל', n:'lamed', ph:'l', v:[
+   {c:'Lateral', r:'[l]', s:{k:'tone',f:350}, aud:'audio/alveolar_lateral_approximant.mp3'}],
+  ex:[{he:'לֵב', tr:'lēv', aud:'audio/ex_lev.mp3', ipa:'[leːv]', es:'corazón'}]},
+
+ {h:'מ', n:'mem', ph:'m', v:[
+   {c:'Nasal', r:'[m]', s:{k:'tone',f:220}, aud:'audio/bilabial_nasal.mp3'}],
+  ex:[{he:'מַיִם', tr:'majīm', aud:'audio/ex_mayim.mp3', ipa:'[majim]', es:'agua'}]},
+
+ {h:'נ', n:'nun', ph:'n', v:[
+   {c:'Nasal', r:'[n]', s:{k:'tone',f:250}, aud:'audio/alveolar_nasal.mp3'}],
+  ex:[{he:'נַחַל', tr:'naħal', aud:'audio/ex_nahal.mp3', ipa:'[naħal]', es:'torrente'}]},
+
+ {h:'ס', n:'samekh', ph:'s', v:[
+   {c:'Sorda (equivalente oral de šin)', r:'[s]', s:{k:'noise',f:6000,v:0}, aud:'audio/voiceless_alveolar_sibilant.mp3'}],
+  ex:[{he:'סוֹד', tr:'sōð', aud:'audio/ex_sod.mp3', ipa:'[soːd]', es:'secreto'}]},
+
+ {h:'ע', n:'ʿayin', ph:'ʕ', v:[
+   {c:'Faríngea sonora', r:'[ʕ]', s:{k:'noise',f:800,v:0}, aud:'audio/voiced_pharyngeal_fricative.mp3'}],
+  ex:[{he:'עַיִן', tr:'ʕajīn', aud:'audio/ex_ayin.mp3', ipa:'[ʕajin]', es:'ojo'}]},
+
+ {h:'פּ', n:'pe (dagesh)', ph:'pʰ', v:[
+   {c:'Oclusiva aspirada (dagesh)', r:'[pʰ]', s:{k:'burst',f:3000,v:0}, aud:'audio/pe_dagesh.mp3'},
+   {c:'Geminada (dagesh forte)', r:'[ppʰ]', s:{k:'burst',f:3000,v:0,dbl:1}}],
+  ex:[{he:'פָּנִים', tr:'pʰɔ̄nīm', aud:'audio/ex_panim.mp3', ipa:'[pʰanim]', es:'rostro'}]},
+
+ {h:'פ', n:'pe (rafe)', ph:'f', v:[
+   {c:'Espirante labiodental (rafe)', r:'[f]', s:{k:'noise',f:4000,v:0}, aud:'audio/voiceless_labiodental_fricative.mp3'}],
+  ex:[{he:'אֶפְרַיִם', tr:'ʔɛfrajīm', aud:'audio/ex_efrayim.mp3', ipa:'[ʔefrajim]', es:'Efraín'}]},
+
+ {h:'צ', n:'ṣade', ph:'sˁ', v:[
+   {c:'Enfática sorda', r:'[sˁ]', s:{k:'noise',f:5000,v:0,emph:1}, aud:'audio/s_emphatic.mp3'},
+   {c:'Enfática sonora', r:'[zˁ]', s:{k:'noise',f:5000,v:1,emph:1}, aud:'audio/z_emphatic.mp3'}],
+  ex:[{he:'צַדִּיק', tr:'sˁaddiq̟', aud:'audio/ex_sadiq.mp3', ipa:'[sˁaddiq]', es:'justo'}]},
+
+ {h:'ק', n:'qof', ph:'q̟', v:[
+   {c:'Uvular oclusiva', r:'[q̟]', s:{k:'burst',f:1500,v:0}, aud:'audio/qof.mp3'}],
+  ex:[{he:'קוֹל', tr:'q̟ōl', aud:'audio/ex_qol.mp3', ipa:'[qoːl]', es:'voz'}]},
+
+ {h:'ר', n:'resh', ph:'r', v:[
+   {c:'Vibrante uvular avanzada sonora', r:'[ʀ̟]', s:{k:'noise',f:1000,v:1}, aud:'audio/resh_uvular_trill.mp3'},
+   {c:'Continua uvular avanzada sonora sin fricción', r:'[ʁ̟]', s:{k:'noise',f:1100,v:1}, aud:'audio/resh_uvular_continuant.mp3'},
+   {c:'Vibrante ápico-alveolar faringealizada', r:'[rˁ]', s:{k:'tone',f:200}, aud:'audio/resh_emphatic_trill.mp3'}],
+  ex:[{he:'רֹאשׁ', tr:'rōʃ', aud:'audio/ex_rosh.mp3', ipa:'[roʃ]', es:'cabeza'}]},
+
+ {h:'שׂ', n:'sin', ph:'s', v:[
+   {c:'Sorda (equivalente oral de samekh)', r:'[s]', s:{k:'noise',f:6000,v:0}, aud:'audio/voiceless_alveolar_sibilant.mp3'}],
+  note:'En la tradición de lectura oral esto era equivalente a una samekh. La distinción en la ortografía es un arcaísmo.',
+  ex:[{he:'שִׂמְחָה', tr:'simħɔ̄h', aud:'audio/ex_simhah.mp3', ipa:'[simħaː]', es:'alegría'}]},
+
+ {h:'שׁ', n:'šin', ph:'ʃ', v:[
+   {c:'Postalveolar sorda', r:'[ʃ]', s:{k:'noise',f:3000,v:0}, aud:'audio/voiceless_palatoalveolar_sibilant.mp3'}],
+  ex:[{he:'שֵׁם', tr:'ʃēm', aud:'audio/ex_shem.mp3', ipa:'[ʃem]', es:'nombre'}]},
+
+ {h:'תּ', n:'tav (dagesh)', ph:'tʰ', v:[
+   {c:'Oclusiva aspirada (dagesh)', r:'[tʰ]', s:{k:'burst',f:3000,v:0}, aud:'audio/tav_dagesh.mp3'},
+   {c:'Geminada (dagesh forte)', r:'[ttʰ]', s:{k:'burst',f:3000,v:0,dbl:1}}],
+  ex:[{he:'תּוֹרָה', tr:'tʰōrɔ̄h', aud:'audio/ex_tora.mp3', ipa:'[tʰoːraː]', es:'ley'}]},
+
+ {h:'ת', n:'tav (rafe)', ph:'θ', v:[
+   {c:'Espirante interdental (rafe)', r:'[θ]', s:{k:'noise',f:4000,v:0}, aud:'audio/voiceless_dental_fricative.mp3'}],
+  ex:[{he:'מַלְכוּת', tr:'malχūθ', aud:'audio/ex_malkhut.mp3', ipa:'[malχuːθ]', es:'reino'}]}
+];
+
+const DESC = {
+  '[ʔ]':'Glotal plosiva',
+  '[b]':'Oclusiva bilabial sonora', '[bb]':'Oclusiva bilabial sonora geminada',
+  '[v]':'Fricativa labiodental sonora',
+  '[g]':'Oclusiva velar sonora', '[gg]':'Oclusiva velar sonora geminada',
+  '[ʁ]':'Fricativa uvular sonora',
+  '[d]':'Oclusiva posdental sonora', '[dd]':'Oclusiva posdental sonora geminada',
+  '[ð]':'Fricativa posdental sonora',
+  '[h]':'Fricativa glotal',
+  '[w]':'Semivocal labiovelar',
+  '[z]':'Sibilante alveolar sonora',
+  '[ħ]':'Fricativa faríngea sorda',
+  '[tˁ]':'Oclusiva alveolar sorda',
+  '[j]':'Semivocal palatal no redondeada',
+  '[ɟ]':'Oclusiva palatal sonora geminada',
+  '[kʰ]':'Oclusiva velar sorda aspirada', '[kkʰ]':'Oclusiva velar sorda aspirada geminada',
+  '[χ]':'Fricativa uvular sorda',
+  '[l]':'Continua lateral alveolar sonora',
+  '[m]':'Nasal bilabial sonora',
+  '[n]':'Nasal alveolar sonora',
+  '[s]':'Sibilante alveolar sorda',
+  '[ʕ]':'Fricativa faríngea sonora',
+  '[pʰ]':'Oclusiva bilabial sorda aspirada', '[ppʰ]':'Oclusiva bilabial sorda aspirada geminada',
+  '[f]':'Fricativa labiodental sorda',
+  '[sˁ]':'Sibilante alveolar sorda enfática (faringealizada)',
+  '[zˁ]':'Variante enfática sonora',
+  '[q̟]':'Oclusiva uvular sorda avanzada no aspirada',
+  '[ʀ]':'Vibrante uvular sonora',
+  '[r]':'Vibrante alveolar sonora',
+  '[ʃ]':'Fricativa palatoalveolar sorda',
+  '[tʰ]':'Oclusiva alveolar sorda aspirada', '[ttʰ]':'Oclusiva alveolar sorda aspirada geminada',
+  '[θ]':'Fricativa alveolar sorda'
+};
+
+const $ = id => document.getElementById(id);
+let current = -1;
+let curList = null;
+const VW = {
+  vowels: [
+    {h:'אַ', n:'pataḥ', phTxt:'/a/', choice:true, v:[
+      {r:'[a]', c:'[a]', aud:'audio/vow_patah.mp3', d:'Abierta, no redondeada, anterior', s:{vf:[700,1200], dur:0.3}},
+      {r:'[ɑ]', c:'[ɑ]', aud:'audio/vow_patah_2.mp3', d:'Abierta, no redondeada, posterior', s:{vf:[750,1000], dur:0.3}},
+      {r:'[aː]', c:'[aː]', aud:'audio/vow_patah_long.mp3', d:'Abierta, no redondeada, anterior · larga', s:{vf:[700,1200], dur:0.6}},
+      {r:'[ɑː]', c:'[ɑː]', aud:'audio/vow_patah2_long.mp3', d:'Abierta, no redondeada, posterior · larga', s:{vf:[750,1000], dur:0.6}}],
+      ex:[]},
+    {h:'אָ', n:'qameṣ', phTxt:'/o/, /ɔ̄/', choice:true, v:[
+      {r:'[ɔ]', c:'[ɔ]', aud:'audio/vow_qamets_short.mp3', d:'Posterior, media-abierta, redondeada', s:{vf:[550,900], dur:0.3}},
+      {r:'[ɔː]', c:'[ɔː]', aud:'audio/vow_qamets_long.mp3', d:'Posterior, media-abierta, redondeada · larga', s:{vf:[550,900], dur:0.6}}],
+      ex:[]},
+    {h:'אֶ', n:'segol', phTxt:'/ɛ/, /e/', choice:true, v:[
+      {r:'[ɛ]', c:'[ɛ]', aud:'audio/vow_segol_short.mp3', d:'Anterior, media-abierta, no redondeada', s:{vf:[550,1800], dur:0.3}},
+      {r:'[ɛː]', c:'[ɛː]', aud:'audio/vow_segol_long.mp3', d:'Anterior, media-abierta, no redondeada · larga', s:{vf:[550,1800], dur:0.6}}],
+      ex:[]},
+    {h:'אֵ', n:'ṣere', phTxt:'/e/, /ē/', choice:true, v:[
+      {r:'[eː]', c:'[eː]', aud:'audio/vow_tsere.mp3', d:'Anterior, media-cerrada, no redondeada · larga', s:{vf:[450,2000], dur:0.6}}],
+      ex:[]},
+    {h:'אִ', n:'ḥireq', phTxt:'/i/, /ī/', choice:true, v:[
+      {r:'[i]', c:'[i]', aud:'audio/vow_hireq_short.mp3', d:'Anterior, cerrada, no redondeada', s:{vf:[300,2300], dur:0.3}},
+      {r:'[iː]', c:'[iː]', aud:'audio/vow_hireq_long.mp3', d:'Anterior, cerrada, no redondeada · larga', s:{vf:[300,2300], dur:0.6}}],
+      ex:[]},
+    {h:'אֹ', n:'ḥolem', phTxt:'/o/, /ō/', choice:true, v:[
+      {r:'[oː]', c:'[oː]', aud:'audio/vow_holem.mp3', d:'Posterior, media-cerrada, redondeada · larga', s:{vf:[450,900], dur:0.6}}],
+      ex:[]},
+    {h:'אֻ, אוּ', n:'qibbuṣ, šureq', phTxt:'/u/, /ū/', choice:true, v:[
+      {r:'[u]', c:'[u]', aud:'audio/vow_kibbutz.mp3', d:'Posterior, cerrada, redondeada', s:{vf:[320,800], dur:0.3}},
+      {r:'[uː]', c:'[uː]', aud:'audio/vow_shureq.mp3', d:'Posterior, cerrada, redondeada · larga', s:{vf:[320,800], dur:0.6}}],
+      ex:[]}
+  ],
+  shewa: [
+    {h:'אְ', n:'šewa muda', phTxt:'/∅/', v:[
+      {r:'[∅]', c:'[∅]', d:'Sin realización vocálica', s:{none:true}}], ex:[]},
+    {h:'אְ', n:'šewa vocal', phTxt:'/ə/', v:[
+      {r:'[a]', c:'[a]', d:'Vocal breve reducida (realización predeterminada)', aud:'audio/vow_shewa.mp3', s:{vf:[500,1500], dur:0.12}}],
+      ex:[]},
+    {h:'אֲ', n:'ḥaṭef pataḥ', phTxt:'/ă/', v:[
+      {r:'[a]', c:'[a]', d:'Vocal breve reducida', s:{vf:[700,1200], dur:0.15}, aud:'audio/vow_hatef_patah.mp3'}],
+      ex:[]},
+    {h:'אֱ', n:'ḥaṭef segol', phTxt:'/ɛ̆/', v:[
+      {r:'[ɛ]', c:'[ɛ]', d:'Vocal breve reducida', aud:'audio/vow_hatef_segol.mp3', s:{vf:[550,1800], dur:0.15}}],
+      ex:[]},
+    {h:'אֳ', n:'ḥaṭef qameṣ', phTxt:'/ŏ/', v:[
+      {r:'[ɔ]', c:'[ɔ]', d:'Vocal breve reducida', aud:'audio/vow_hatef_qamets.mp3', s:{vf:[550,900], dur:0.15}}],
+      ex:[]}
+  ]
+};
+
+let ctx = null;
+
+function audioCtx(){
+  try{
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if(ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }catch(e){ return null; }
+}
+function noiseBurst(c,t,dur,freq,q,gain){
+  const len = Math.max(1, Math.floor(c.sampleRate*dur));
+  const buf = c.createBuffer(1,len,c.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+  const src = c.createBufferSource(); src.buffer = buf;
+  const bp = c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=freq; bp.Q.value=q;
+  const g = c.createGain();
+  g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(bp); bp.connect(g); g.connect(c.destination);
+  src.start(t); src.stop(t+dur+0.02);
+}
+function tone(c,t,dur,freq,gain){
+  const o = c.createOscillator(); o.type='sine'; o.frequency.value=freq;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(gain,t+0.02);
+  g.gain.linearRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.02);
+}
+function voicing(c,t,dur,gain){
+  const o = c.createOscillator(); o.type='sawtooth'; o.frequency.value=120;
+  const lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=500;
+  const g = c.createGain();
+  g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.02);
+}
+function vowel(c,t,emph){
+  const dur = 0.3;
+  const o = c.createOscillator(); o.type='sawtooth'; o.frequency.value = emph ? 110 : 130;
+  const lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = emph ? 550 : 850; lp.Q.value=2;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.3,t+0.03);
+  g.gain.linearRampToValueAtTime(0.0001,t+dur);
+  o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.02);
+}
+function playVariant(v){
+  const c = audioCtx();
+  if(!c){ setStatus('Este navegador no permite audio sintetizado.', true); return; }
+  const s = v.s || {}, t0 = c.currentTime + 0.03;
+  const once = (t) => {
+    if(s.k === 'burst'){ noiseBurst(c,t,0.03,s.f,2,0.6); if(s.v) voicing(c,t,0.06,0.12); return t+0.07; }
+    if(s.k === 'noise'){ noiseBurst(c,t,0.14,s.f,1.2,0.35); if(s.v) voicing(c,t,0.14,0.08); return t+0.14; }
+    if(s.k === 'tone'){ tone(c,t,0.12,s.f,0.25); return t+0.12; }
+    return t;
+  };
+  let t1 = once(t0);
+  if(s.dbl){ t1 = once(t1 + 0.04); }
+  vowel(c, t1, s.emph);
+  setStatus('Aproximación sintetizada: ' + v.r + ' seguida de vocal.', false);
+}
+
+function speakWord(text){
+  if(!('speechSynthesis' in window)){ setStatus('Tu navegador no tiene síntesis de voz.', true); return; }
+  const synth = window.speechSynthesis;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'he-IL'; u.rate = 0.8;
+  const voices = synth.getVoices();
+  const he = voices.find(x => x.lang && x.lang.toLowerCase().startsWith('he'));
+  if(he) u.voice = he;
+  u.onerror = () => setStatus('No se pudo reproducir la voz en este dispositivo.', true);
+  synth.cancel(); synth.speak(u);
+  setStatus(he ? 'Voz hebrea del dispositivo (pronunciación moderna, no bíblica).' : 'No hay voz hebrea instalada; se usa la voz predeterminada.', !he);
+}
+function speakList(words){
+  if(!('speechSynthesis' in window)){ setStatus('Tu navegador no tiene síntesis de voz.', true); return; }
+  const synth = window.speechSynthesis;
+  const voices = synth.getVoices();
+  const he = voices.find(x => x.lang && x.lang.toLowerCase().startsWith('he'));
+  synth.cancel();
+  words.forEach(w => {
+    const u = new SpeechSynthesisUtterance(w);
+    u.lang = 'he-IL'; u.rate = 0.8;
+    if(he) u.voice = he;
+    u.onerror = () => setStatus('No se pudo reproducir la voz en este dispositivo.', true);
+    synth.speak(u);
+  });
+  setStatus(he ? 'Voz hebrea del dispositivo (pronunciación moderna, no bíblica).' : 'No hay voz hebrea instalada; se usa la voz predeterminada.', !he);
+}
+function setStatus(msg, warn){
+  const el = $('status'); el.textContent = msg; el.className = 'status' + (warn ? ' warn' : '');
+}
+
+const HNAME = {
+  'ʾalef':'אלף', 'bet':'בית', 'gimel':'גימל', 'dalet':'דלת', 'he':'הא', 'vav':'וו',
+  'zayin':'זין', 'ḥet':'חית', 'ṭet':'טית', 'yod':'יוד', 'kaf':'כף', 'lamed':'למד',
+  'mem':'מם', 'nun':'נון', 'samekh':'סמך', 'ʿayin':'עין', 'pe':'פא', 'ṣade':'צדי',
+  'qof':'קוף', 'resh':'רישׁ', 'sin':'שׂין', 'šin':'שׁין', 'tav':'תו'
+};
+function hebrewName(Ltr){
+  const base = Ltr.n.split(' ')[0];
+  const name = HNAME[base] || '';
+  let dag = '';
+  if(Ltr.h.includes('ּ')){
+    const kal = true;
+    const haz = Ltr.v.some(v => /geminada/i.test(v.c));
+    dag = (kal && haz) ? 'דגש קל וחזק' : (kal ? 'דגש קל' : 'דגש חזק');
+  }
+  return '(' + name + (dag ? ', ' + dag : '') + ')';
+}
+
+function realizations(Ltr){
+  return Ltr.v.map(x => x.r).join(', ');
+}
+
+function renderRows(filter){
+  const f = (filter||'').trim().toLowerCase();
+  const tb = $('rows'); tb.innerHTML = '';
+  L.forEach((Ltr, i) => {
+    const hay = [Ltr.h, Ltr.fin || '', Ltr.n, Ltr.ph, realizations(Ltr), ...Ltr.v.map(x=>x.c)].join(' ').toLowerCase();
+    if(f && !hay.includes(f)) return;
+    const tr = document.createElement('tr');
+    tr.tabIndex = 0;
+    tr.setAttribute('aria-selected', curList === L && i === current ? 'true' : 'false');
+    tr.innerHTML = '<td class="he lg ltr"></td><td></td><td class="ipa"></td><td class="ipa"></td>';
+    const td = tr.children;
+    td[0].textContent = Ltr.h + (Ltr.fin ? ', ' + Ltr.fin : '');
+    td[1].textContent = Ltr.n;
+    td[2].innerHTML = Ltr.v.map(x => '<strong>' + x.r + '</strong>').join(', ');
+    td[3].textContent = '/' + Ltr.ph + '/';
+    tr.addEventListener('click', () => select(i));
+    tr.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
+    tb.appendChild(tr);
+  });
+}
+
+function select(i, scroll, list, slot){
+  list = list || L; slot = slot || 'slotC';
+  curList = list; current = i;
+  $(slot).appendChild($('panel'));
+  renderRows($('q').value);
+  document.querySelectorAll('tr[data-list]').forEach(r =>
+    r.setAttribute('aria-selected', (list !== L && r.dataset.list === slot && +r.dataset.idx === i) ? 'true' : 'false'));
+  const Ltr = list[i];
+  $('big').textContent = Ltr.h + (Ltr.fin ? ', ' + Ltr.fin : '');
+  $('name').textContent = Ltr.n + (Ltr.fin ? ' · forma final ' + Ltr.fin : '');
+  $('phon').textContent = Ltr.phTxt || ('/' + Ltr.ph + '/');
+  const ch = $('afiChoice'); ch.innerHTML = ''; ch.hidden = true;
+  if(hasChoice(Ltr)){
+    Ltr.v.forEach(v => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice';
+      b.textContent = v.r;
+      b.title = 'Escuchar ' + v.r;
+      b.addEventListener('click', () => playAny(v));
+      ch.appendChild(b);
+    });
+  }
+  const vs = $('variants'); vs.innerHTML = '';
+  Ltr.v.forEach(v => {
+    const b = document.createElement('span');
+    b.className = 'chip';
+    b.innerHTML = '<span class="ipa"></span><span class="ctx"></span>';
+    b.querySelector('.ipa').textContent = v.r;
+    b.querySelector('.ctx').textContent = v.d || DESC[v.r] || v.c;
+    vs.appendChild(b);
+  });
+  const vn = $('vnote');
+  vn.textContent = Ltr.note ? '(' + Ltr.note + ')' : '';
+  vn.style.maxWidth = '';
+  requestAnimationFrame(() => {
+    const widths = [...vs.children].map(c => c.offsetWidth);
+    if(widths.length && Ltr.note) vn.style.maxWidth = Math.max(...widths) + 'px';
+  });
+  $('vlabel').textContent = Ltr.v.length > 1 ? 'Realizaciones F.' : 'Realización F.';
+  const ex = $('examples'); ex.innerHTML = '';
+  if(!Ltr.ex.length){
+    const p = document.createElement('p'); p.className = 'note';
+    p.textContent = 'Sin ejemplo verificado en esta página.';
+    ex.appendChild(p);
+  }
+  Ltr.ex.forEach(e => {
+    const row = document.createElement('div'); row.className = 'ex';
+    row.innerHTML = '<div class="he"></div><div class="tr"></div>';
+    row.querySelector('.he').textContent = e.he;
+    row.querySelector('.tr').textContent = '/' + e.tr + '/';
+    if(e.auds){
+      const bx = document.createElement('div'); bx.className = 'exaud';
+      e.auds.forEach(o => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'exbtn';
+        b.textContent = '▶ Versión ' + o.l;
+        b.addEventListener('click', () => playSrc(o.s, 'Versión ' + o.l));
+        bx.appendChild(b);
+      });
+      row.appendChild(bx);
+    }
+    ex.appendChild(row);
+  });
+  setStatus('', false);
+  $('panel').hidden = false;
+  if(scroll !== false) $('panel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function playSrc(src, label){
+  try{
+    const a = new Audio(src);
+    a.play().catch(() => setStatus('No se pudo reproducir la grabación.', true));
+    setStatus('Grabación: ' + label + '.', false);
+  }catch(e){ setStatus('No se pudo reproducir la grabación.', true); }
+}
+function hasChoice(Ltr){
+  if(Ltr.choice) return Ltr.v.length > 1;
+  if(/\((dagesh|rafe)\)/.test(Ltr.n)) return false;
+  return Ltr.v.length > 1 && Ltr.v.some(v => v.aud);
+}
+function playFormant(f, dur, label){
+  const c = audioCtx();
+  if(!c){ setStatus('Este navegador no permite audio sintetizado.', true); return; }
+  const t = c.currentTime + 0.03;
+  const o = c.createOscillator(); o.type='sawtooth'; o.frequency.value=125;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.3,t+0.03);
+  g.gain.linearRampToValueAtTime(0.0001,t+dur);
+  const b1 = c.createBiquadFilter(); b1.type='bandpass'; b1.frequency.value=f[0]; b1.Q.value=5;
+  const b2 = c.createBiquadFilter(); b2.type='bandpass'; b2.frequency.value=f[1]; b2.Q.value=8;
+  o.connect(b1); o.connect(b2); b1.connect(g); b2.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t+dur+0.02);
+  setStatus('Aproximación sintetizada: ' + label + '.', false);
+}
+function playAny(v){
+  if(v.aud && v.s && v.s.vf){ playSrc(v.aud, v.r); return; }
+  if(v.s && v.s.none){ setStatus('El šewa muda no tiene realización sonora.', false); return; }
+  if(v.s && v.s.vf){ playFormant(v.s.vf, v.s.dur || 0.3, v.r); return; }
+  if(v.aud){
+    try { new Audio(v.aud).play().catch(() => setStatus('No se pudo reproducir el audio.', true)); }
+    catch(e){ setStatus('No se pudo reproducir el audio.', true); }
+    return;
+  }
+  playVariant(v);
+}
+$('btnAfi').addEventListener('click', () => {
+  if(current < 0) return;
+  const Ltr = curList[current];
+  if(hasChoice(Ltr)){
+    const ch = $('afiChoice');
+    ch.hidden = !ch.hidden;
+    return;
+  }
+  playAny(Ltr.v[0]);
+});
+$('btnEx').addEventListener('click', () => {
+  if(current < 0) return;
+  const ex = curList[current].ex;
+  if(!ex.length){ setStatus('Sin ejemplo bíblico verificado para esta letra.', true); return; }
+  const src = ex[0].aud || (ex[0].auds && ex[0].auds[0].s);
+  if(src){ playSrc(src, 'ejemplo bíblico'); return; }
+  speakList(ex.map(e => e.he));
+});
+document.querySelectorAll('tr[data-list]').forEach(tr => {
+  const slot = tr.dataset.list, i = +tr.dataset.idx;
+  const list = slot === 'slotV' ? VW.vowels : VW.shewa;
+  tr.tabIndex = 0;
+  tr.addEventListener('click', () => select(i, true, list, slot));
+  tr.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(i, true, list, slot); } });
+});
+$('q').addEventListener('input', e => renderRows(e.target.value));
+renderRows('');
+select(0, false);
+</script>
+</body>
+</html>
